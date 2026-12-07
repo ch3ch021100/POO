@@ -8,7 +8,7 @@ public class ActividadPlan implements Serializable {
     private transient ActividadTuristica actividadTuristica;
     private transient Plan plan;
 
-    public ActividadPlan(int id, String nombre, ActividadTuristica actividadTuristica) {
+    public ActividadPlan(int id, String nombre) {
         this.id = id;
         this.nombre = nombre;
         this.actividadTuristica = actividadTuristica;
@@ -39,4 +39,6 @@ public class ActividadPlan implements Serializable {
     }
 
 
+    public void setPlan(Plan planEncontrado) {
+    }
 }

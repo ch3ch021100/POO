@@ -86,8 +86,10 @@ public class VistaTrayecto {
         System.out.print("Costo: ");
         double costo = teclado.nextDouble();
         teclado.nextLine();
+        System.out.println("Tipo: ");
+        String tipo = teclado.nextLine();
 
-        this.agencia.getMisTrayectos().add(new Trayecto(id, nombre, costo));
+        this.agencia.getMisTrayectos().add(new Trayecto(id, nombre, costo, tipo));
         System.out.println("Trayecto agregado con éxito.");
     }
 

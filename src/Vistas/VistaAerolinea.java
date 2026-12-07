@@ -2,6 +2,9 @@ package Vistas;
 
 import Modelos.Aerolinea;
 import Modelos.Agencia;
+import Modelos.Itinerario;
+import Modelos.Trayecto;
+import Modelos.Viaje;
 import java.util.Scanner;
 
 public class VistaAerolinea {
@@ -18,16 +21,18 @@ public class VistaAerolinea {
 
         while (bandera) {
             try {
-                System.out.println("AEROLÍNEAS");
+                System.out.println("\nAEROLÍNEAS");
                 System.out.println("1 - Listar Aerolíneas");
                 System.out.println("2 - Agregar Aerolínea");
                 System.out.println("3 - Buscar Aerolínea");
                 System.out.println("4 - Eliminar Aerolínea");
                 System.out.println("5 - Actualizar Aerolínea");
                 System.out.println("6 - Aeronaves");
+                System.out.println("7 - Asociar Aerolínea a Trayecto");
                 System.out.println("0 - Salir");
                 System.out.print("Opción: ");
                 opcion = teclado.nextInt();
+                teclado.nextLine();
 
                 if (opcion == 1) {
                     this.listarAerolineas();
@@ -39,12 +44,13 @@ public class VistaAerolinea {
                     this.eliminarAerolinea(teclado);
                 } else if (opcion == 5) {
                     this.actualizarAerolinea(teclado);
+                } else if (opcion == 6) {
+                    VistaAeronave vistaAeronave = new VistaAeronave(agencia);
+                    vistaAeronave.menu();
+                } else if (opcion == 7) {
+                    this.asociarAerolineaTrayecto(teclado);
                 } else if (opcion == 0) {
                     bandera = false;
-                } else if (opcion == 6) {
-                    VistaAeronave VistaAeronave = new VistaAeronave(agencia);
-                    VistaAeronave.menu();
-
                 } else {
                     System.out.println("Opción no válida.");
                 }
@@ -58,7 +64,9 @@ public class VistaAerolinea {
     public void listarAerolineas() {
         boolean hay = false;
         for (Aerolinea actual : this.agencia.getMisAerolineas()) {
-            System.out.println("ID: " + actual.getId() + " | Nombre: " + actual.getNombre());
+            System.out.println("ID: " + actual.getId() +
+                    " | Nombre: " + actual.getNombre() +
+                    " | Aeronaves: " + actual.getMisAeronaves().size());
             hay = true;
         }
         if (!hay) {
@@ -97,7 +105,9 @@ public class VistaAerolinea {
         boolean encontrado = false;
         for (Aerolinea actual : this.agencia.getMisAerolineas()) {
             if (actual.getId() == id) {
-                System.out.println("Encontrado -> ID: " + actual.getId() + " | Nombre: " + actual.getNombre());
+                System.out.println("Encontrado -> ID: " + actual.getId() +
+                        " | Nombre: " + actual.getNombre() +
+                        " | Aeronaves: " + actual.getMisAeronaves().size());
                 encontrado = true;
             }
         }
@@ -141,6 +151,45 @@ public class VistaAerolinea {
         }
         if (!actualizado) {
             System.out.println("No se encontró una aerolínea con ese ID.");
+        }
+    }
+
+    public void asociarAerolineaTrayecto(Scanner teclado) {
+        System.out.print("ID de la Aerolínea: ");
+        int idAero = teclado.nextInt();
+        teclado.nextLine();
+
+        Aerolinea aeroEncontrada = null;
+        for (Aerolinea actual : this.agencia.getMisAerolineas()) {
+            if (actual.getId() == idAero) {
+                aeroEncontrada = actual;
+            }
+        }
+
+        System.out.print("ID del Trayecto: ");
+        int idTray = teclado.nextInt();
+        teclado.nextLine();
+
+        Trayecto trayectoEncontrado = null;
+        for (Viaje v : this.agencia.getMisViajes()) {
+            for (Itinerario it : v.getMisItinerarios()) {
+                for (Trayecto tr : it.getMisTrayectos()) {
+                    if (tr.getId() == idTray) {
+                        trayectoEncontrado = tr;
+                    }
+                }
+            }
+        }
+
+        if (aeroEncontrada == null) {
+            System.out.println("Error: No existe una aerolínea con el ID " + idAero);
+        } else if (trayectoEncontrado == null) {
+            System.out.println("Error: No existe un trayecto con el ID " + idTray);
+        } else if (!trayectoEncontrado.getTipo().equalsIgnoreCase("Aereo")) {
+            System.out.println("Error: El trayecto debe ser de tipo Aereo.");
+        } else {
+            trayectoEncontrado.setAerolinea(aeroEncontrada);
+            System.out.println("Aerolínea asociada al trayecto con éxito.");
         }
     }
 }

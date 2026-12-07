@@ -1,10 +1,12 @@
 package Vistas;
 
+import Modelos.ActividadPlan;
 import Modelos.ActividadTuristica;
 import Modelos.Agencia;
 import Modelos.Guia;
 import Modelos.GuiaActividad;
 import Modelos.Municipio;
+import Modelos.Plan;
 import Modelos.Usuario;
 import java.util.Scanner;
 
@@ -30,10 +32,10 @@ public class VistaActividadTuristica {
                 System.out.println("5 - Actualizar Actividad");
                 System.out.println("6 - Asignar Guía a Actividad");
                 System.out.println("7 - Asignar Municipio a Actividad");
+                System.out.println("8 - Asociar Actividad a Plan");
                 System.out.println("0 - Salir");
                 System.out.print("Opción: ");
                 opcion = teclado.nextInt();
-                teclado.nextLine();
 
                 if (opcion == 1) {
                     this.listarActividades();
@@ -49,6 +51,8 @@ public class VistaActividadTuristica {
                     this.asociarGuiaActividad(teclado);
                 } else if (opcion == 7) {
                     this.asignarMunicipioActividad(teclado);
+                } else if (opcion == 8) {
+                    this.asociarActividadPlan(teclado);
                 } else if (opcion == 0) {
                     bandera = false;
                 } else {
@@ -66,9 +70,14 @@ public class VistaActividadTuristica {
             System.out.println("No hay actividades registradas.");
         } else {
             for (ActividadTuristica actual : this.agencia.getMisActividadesTuristicas()) {
+                String nombreMun = "Sin asignar";
+                if (actual.getMunicipio() != null) {
+                    nombreMun = actual.getMunicipio().getNombre();
+                }
                 System.out.println("ID: " + actual.getId() +
                         " | Nombre: " + actual.getNombre() +
-                        " | Precio: $" + actual.getPrecio());
+                        " | Precio: $" + actual.getPrecio() +
+                        " | Municipio: " + nombreMun);
             }
         }
     }
@@ -107,9 +116,14 @@ public class VistaActividadTuristica {
         boolean encontrado = false;
         for (ActividadTuristica actual : this.agencia.getMisActividadesTuristicas()) {
             if (actual.getId() == id) {
+                String nombreMun = "Sin asignar";
+                if (actual.getMunicipio() != null) {
+                    nombreMun = actual.getMunicipio().getNombre();
+                }
                 System.out.println("Encontrado -> ID: " + actual.getId() +
                         " | Nombre: " + actual.getNombre() +
-                        " | Precio: $" + actual.getPrecio());
+                        " | Precio: $" + actual.getPrecio() +
+                        " | Municipio: " + nombreMun);
                 encontrado = true;
             }
         }
@@ -228,6 +242,46 @@ public class VistaActividadTuristica {
         } else {
             actEncontrada.setMunicipio(munEncontrado);
             System.out.println("Municipio asignado a la actividad con éxito.");
+        }
+    }
+
+    public void asociarActividadPlan(Scanner teclado) {
+        System.out.print("ID de la Actividad Turística: ");
+        int idAct = teclado.nextInt();
+        teclado.nextLine();
+        ActividadTuristica actEncontrada = null;
+        for (ActividadTuristica actual : this.agencia.getMisActividadesTuristicas()) {
+            if (actual.getId() == idAct) {
+                actEncontrada = actual;
+            }
+        }
+
+        System.out.print("ID del Plan: ");
+        int idPlan = teclado.nextInt();
+        teclado.nextLine();
+        Plan planEncontrado = null;
+        for (Plan actual : this.agencia.getMisPlanes()) {
+            if (actual.getId() == idPlan) {
+                planEncontrado = actual;
+            }
+        }
+
+        if (actEncontrada == null) {
+            System.out.println("Error: No existe una actividad turística con el ID " + idAct);
+        } else if (planEncontrado == null) {
+            System.out.println("Error: No existe un plan con el ID " + idPlan);
+        } else {
+            System.out.print("ID de la asociación ActividadPlan: ");
+            int idAsoc = teclado.nextInt();
+            teclado.nextLine();
+            System.out.print("Nombre de la asociación: ");
+            String nombre = teclado.nextLine();
+
+            ActividadPlan ap = new ActividadPlan(idAsoc, nombre);
+            ap.setActividadTuristica(actEncontrada);
+            ap.setPlan(planEncontrado);
+            planEncontrado.getMisActividadPlan().add(ap);
+            System.out.println("Actividad asociada al plan con éxito.");
         }
     }
 }

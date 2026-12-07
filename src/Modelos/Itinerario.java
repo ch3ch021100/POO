@@ -8,7 +8,7 @@ public class Itinerario implements Serializable {
     private int id;
     private int orden;
     private transient Viaje viaje;
-    private transient Trayecto trayecto;
+    private LinkedList<Trayecto> misTrayectos;
     private transient Vuelo vuelo;
     private LinkedList<ItinerarioHabitacion> misItinerarioHabitacion;
 
@@ -16,7 +16,7 @@ public class Itinerario implements Serializable {
         this.id = id;
         this.orden = orden;
         this.viaje = viaje;
-        this.trayecto = trayecto;
+        this.misTrayectos = new LinkedList<>();
         this.vuelo = vuelo;
         LinkedList<Carro> carros = new LinkedList<>();
     }
@@ -45,12 +45,12 @@ public class Itinerario implements Serializable {
         this.viaje = viaje;
     }
 
-    public Trayecto getTrayecto() {
-        return trayecto;
+    public LinkedList<Trayecto> getMisTrayectos() {
+        return misTrayectos;
     }
 
-    public void setTrayecto(Trayecto trayecto) {
-        this.trayecto = trayecto;
+    public void setMisTrayectos(LinkedList<Trayecto> misTrayectos) {
+        this.misTrayectos = misTrayectos;
     }
 
     public Vuelo getVuelo() {

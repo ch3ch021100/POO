@@ -7,19 +7,30 @@ public class Trayecto implements Serializable {
     private int id;
     private String nombre;
     private double costo;
+    private String tipo;
+    private Aerolinea aerolinea;
+    private Aeronave aeronave;
+    private Carro carro;
+    private Hotel hotel;
     private transient Municipio municipioOrigen;
     private transient Municipio municipioDestino;
     private LinkedList<Vuelo> misVuelos;
     private LinkedList<Itinerario> misItinerarios;
 
-    public Trayecto(int id, String nombre, double costo) {
+    public Trayecto(int id, String nombre, double costo, String tipo) {
         this.id = id;
         this.nombre = nombre;
         this.costo = costo;
+        this.carro = carro;
+        this.hotel = hotel;
         this.municipioOrigen = municipioOrigen;
         this.municipioDestino = municipioDestino;
-        LinkedList<Vuelo> misVuelos = new LinkedList<>();
-        LinkedList<Itinerario> misItinerarios = new LinkedList<>();
+        this.tipo = tipo;
+        this.aeronave = aeronave;
+        this.aerolinea = aerolinea;
+        this.misVuelos = new LinkedList<>();
+        this.misItinerarios = new LinkedList<>();
+
 
     }
 
@@ -77,5 +88,45 @@ public class Trayecto implements Serializable {
 
     public void setMisItinerarios(LinkedList<Itinerario> misItinerarios) {
         this.misItinerarios = misItinerarios;
+    }
+
+    public String getTipo() {
+        return tipo;
+    }
+
+    public void setTipo(String tipo) {
+        this.tipo = tipo;
+    }
+
+    public Aerolinea getAerolinea() {
+        return aerolinea;
+    }
+
+    public void setAerolinea(Aerolinea aerolinea) {
+        this.aerolinea = aerolinea;
+    }
+
+    public Aeronave getAeronave() {
+        return aeronave;
+    }
+
+    public void setAeronave(Aeronave aeronave) {
+        this.aeronave = aeronave;
+    }
+
+    public Carro getCarro() {
+        return carro;
+    }
+
+    public void setCarro(Carro carro) {
+        this.carro = carro;
+    }
+
+    public Hotel getHotel() {
+        return hotel;
+    }
+
+    public void setHotel(Hotel hotel) {
+        this.hotel = hotel;
     }
 }
