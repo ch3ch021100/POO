@@ -85,15 +85,18 @@ public class Agencia implements Serializable {
                 if (actual2.getVuelo() != null && actual2.getVuelo().getVehiculo() instanceof Aeronave) {
                     Aeronave av = (Aeronave) actual2.getVuelo().getVehiculo();
                     if (aeroBuscada.getMisAeronaves().contains(av)) {
-                        double costo = actual2.getTrayecto().getCosto();
-                        if (costo < minimo) {
-                            minimo = costo;
-                            encontrado = true;
+                            for (Trayecto actual3 : actual2.getMisTrayectos()) {
+                                double costo = actual3.getCosto();
+                                if (costo < minimo) {
+                                    minimo = costo;
+                                    encontrado = true;
+                                }
+                            }
                         }
                     }
                 }
             }
-        }
+
 
         if (encontrado) {
             return minimo;

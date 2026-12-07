@@ -10,6 +10,8 @@ public class Viaje implements Serializable {
     private String tipo;
     private LocalDateTime fechaInicio;
     private LocalDateTime fechaFin;
+    private Municipio origen;
+    private Municipio destino;
     private transient Agencia agencia;
     private LinkedList<PlanViaje> misPlanViaje;
     private LinkedList<Itinerario> misItinerarios;
@@ -22,6 +24,8 @@ public class Viaje implements Serializable {
         this.fechaInicio = fechaInicio;
         this.fechaFin = fechaFin;
         this.agencia = agencia;
+        this.origen = origen;
+        this.destino = destino;
         this.misPlanViaje = new LinkedList<>();
         this.misItinerarios = new LinkedList<>();
         this.misViajeCliente = new LinkedList<>();
@@ -98,5 +102,21 @@ public class Viaje implements Serializable {
 
     public void setAgencia(Agencia agencia) {
         this.agencia = agencia;
+    }
+
+    public Municipio getOrigen() {
+        return origen;
+    }
+
+    public void setOrigen(Municipio origen) {
+        this.origen = origen;
+    }
+
+    public Municipio getDestino() {
+        return destino;
+    }
+
+    public void setDestino(Municipio destino) {
+        this.destino = destino;
     }
 }

@@ -40,5 +40,6 @@ public class ActividadPlan implements Serializable {
 
 
     public void setPlan(Plan planEncontrado) {
+        
     }
 }

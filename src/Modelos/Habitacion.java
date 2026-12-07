@@ -1,18 +1,21 @@
 package Modelos;
 
 import java.io.Serializable;
+import java.util.LinkedList;
 
 public class Habitacion implements Serializable {
     private int id;
     private String nombre;
     private String tipo; //Sencila, suite, doble
     private double costoNoche;
+    private LinkedList<ItinerarioHabitacion> misItinerarioHabitacion;
 
     public Habitacion(int id, String nombre, String tipo, double costoNoche) {
         this.id = id;
         this.nombre = nombre;
         this.tipo = tipo;
         this.costoNoche = costoNoche;
+        this.misItinerarioHabitacion = new LinkedList<>();
     }
 
     public int getId() {
@@ -45,5 +48,13 @@ public class Habitacion implements Serializable {
 
     public void setCostoNoche(double costoNoche) {
         this.costoNoche = costoNoche;
+    }
+
+    public LinkedList<ItinerarioHabitacion> getMisItinerarioHabitacion() {
+        return misItinerarioHabitacion;
+    }
+
+    public void setMisItinerarioHabitacion(LinkedList<ItinerarioHabitacion> misItinerarioHabitacion) {
+        this.misItinerarioHabitacion = misItinerarioHabitacion;
     }
 }

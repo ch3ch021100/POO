@@ -2,20 +2,26 @@ package Vistas;
 
 import Modelos.Agencia;
 import Modelos.Hotel;
-
+import Modelos.Itinerario;
+import Modelos.Trayecto;
+import Modelos.Viaje;
 import java.util.Scanner;
 
 public class VistaHotel {
-    Agencia agencia;
-    public VistaHotel(Agencia agencia) {this.agencia=agencia;
+    private Agencia agencia;
+
+    public VistaHotel(Agencia agencia) {
+        this.agencia = agencia;
     }
-    public void menu(){
+
+    public void menu() {
         boolean bandera = true;
         Scanner teclado = new Scanner(System.in);
         int opcion = 0;
-        while (bandera){
+
+        while (bandera) {
             try {
-                System.out.println("HOTELES");
+                System.out.println("\nHOTELES");
                 System.out.println("1 - Listar Hoteles");
                 System.out.println("2 - Agregar Hotel");
                 System.out.println("3 - Buscar Hotel");
@@ -23,6 +29,7 @@ public class VistaHotel {
                 System.out.println("5 - Actualizar Hotel");
                 System.out.println("6 - Habitaciones");
                 System.out.println("7 - Carros");
+                System.out.println("8 - Asociar Hotel a Trayecto");
                 System.out.println("0 - Salir");
                 System.out.print("Opción: ");
                 opcion = teclado.nextInt();
@@ -38,15 +45,15 @@ public class VistaHotel {
                     this.EliminarHotel(teclado);
                 } else if (opcion == 5) {
                     this.ActualizarHotel(teclado);
-                }else if (opcion == 6) {
-                    VistaHabitacion vistaHabitacion = new VistaHabitacion(agencia);
+                } else if (opcion == 6) {
+                    VistaHabitacion vistaHabitacion = new VistaHabitacion(this.agencia);
                     vistaHabitacion.menu();
-                }
-                else if (opcion == 7) {
-                    VistaCarro vistaCarro = new VistaCarro(agencia);
+                } else if (opcion == 7) {
+                    VistaCarro vistaCarro = new VistaCarro(this.agencia);
                     vistaCarro.menu();
-                }
-                else if (opcion == 0) {
+                } else if (opcion == 8) {
+                    this.asociarHotelTrayecto(teclado);
+                } else if (opcion == 0) {
                     bandera = false;
                 } else {
                     System.out.println("Opción no válida.");
@@ -61,11 +68,17 @@ public class VistaHotel {
     public void ListarHoteles() {
         boolean hay = false;
         for (Hotel actual : this.agencia.getMisHoteles()) {
-            System.out.println("ID: " + actual.getId() + " | Nombre: " + actual.getNombre() +
-                    " | Estrellas: " + actual.getEstrellas() + " | Ubicación: " + actual.getUbicacion());
+            System.out.println("ID: " + actual.getId() +
+                    " | Nombre: " + actual.getNombre() +
+                    " | Estrellas: " + actual.getEstrellas() +
+                    " | Ubicación: " + actual.getUbicacion() +
+                    " | Habitaciones: " + actual.getMisHabitaciones().size() +
+                    " | Carros: " + actual.getMisCarros().size());
             hay = true;
         }
-        if (!hay) System.out.println("No hay hoteles registrados.");
+        if (!hay) {
+            System.out.println("No hay hoteles registrados.");
+        }
     }
 
     public void AgregarHotel(Scanner teclado) {
@@ -73,23 +86,27 @@ public class VistaHotel {
         int id = teclado.nextInt();
         teclado.nextLine();
 
+        boolean existe = false;
         for (Hotel actual : this.agencia.getMisHoteles()) {
             if (actual.getId() == id) {
-                System.out.println("Error: Ya existe un hotel con ese ID.");
-                return;
+                existe = true;
             }
         }
 
-        System.out.print("Nombre: ");
-        String nombre = teclado.nextLine();
-        System.out.print("Estrellas: ");
-        int estrellas = teclado.nextInt();
-        teclado.nextLine();
-        System.out.print("Ubicación: ");
-        String ubicacion = teclado.nextLine();
+        if (existe) {
+            System.out.println("Error: Ya existe un hotel con ese ID.");
+        } else {
+            System.out.print("Nombre: ");
+            String nombre = teclado.nextLine();
+            System.out.print("Estrellas: ");
+            int estrellas = teclado.nextInt();
+            teclado.nextLine();
+            System.out.print("Ubicación: ");
+            String ubicacion = teclado.nextLine();
 
-        this.agencia.getMisHoteles().add(new Hotel(id, nombre, estrellas, ubicacion));
-        System.out.println("Hotel agregado con éxito.");
+            this.agencia.getMisHoteles().add(new Hotel(id, nombre, estrellas, ubicacion));
+            System.out.println("Hotel agregado con éxito.");
+        }
     }
 
     public void BuscarHotel(Scanner teclado) {
@@ -97,14 +114,21 @@ public class VistaHotel {
         int id = teclado.nextInt();
         teclado.nextLine();
 
+        boolean encontrado = false;
         for (Hotel actual : this.agencia.getMisHoteles()) {
             if (actual.getId() == id) {
-                System.out.println("Encontrado -> ID: " + actual.getId() + " | Nombre: " + actual.getNombre() +
-                        " | Estrellas: " + actual.getEstrellas() + " | Ubicación: " + actual.getUbicacion());
-                return;
+                System.out.println("Encontrado -> ID: " + actual.getId() +
+                        " | Nombre: " + actual.getNombre() +
+                        " | Estrellas: " + actual.getEstrellas() +
+                        " | Ubicación: " + actual.getUbicacion() +
+                        " | Habitaciones: " + actual.getMisHabitaciones().size() +
+                        " | Carros: " + actual.getMisCarros().size());
+                encontrado = true;
             }
         }
-        System.out.println("No se encontró un hotel con ese ID.");
+        if (!encontrado) {
+            System.out.println("No se encontró un hotel con ese ID.");
+        }
     }
 
     public void EliminarHotel(Scanner teclado) {
@@ -116,9 +140,9 @@ public class VistaHotel {
         for (Hotel actual : this.agencia.getMisHoteles()) {
             if (actual.getId() == id) {
                 aEliminar = actual;
-                break;
             }
         }
+
         if (aEliminar != null) {
             this.agencia.getMisHoteles().remove(aEliminar);
             System.out.println("Hotel eliminado correctamente.");
@@ -132,6 +156,7 @@ public class VistaHotel {
         int id = teclado.nextInt();
         teclado.nextLine();
 
+        boolean actualizado = false;
         for (Hotel actual : this.agencia.getMisHoteles()) {
             if (actual.getId() == id) {
                 System.out.print("Nuevo nombre: ");
@@ -142,9 +167,50 @@ public class VistaHotel {
                 System.out.print("Nueva ubicación: ");
                 actual.setUbicacion(teclado.nextLine());
                 System.out.println("Hotel actualizado correctamente.");
-                return;
+                actualizado = true;
             }
         }
-        System.out.println("No se encontró un hotel con ese ID.");
+        if (!actualizado) {
+            System.out.println("No se encontró un hotel con ese ID.");
+        }
+    }
+
+    public void asociarHotelTrayecto(Scanner teclado) {
+        System.out.print("ID del Hotel: ");
+        int idHotel = teclado.nextInt();
+        teclado.nextLine();
+
+        Hotel hotelEncontrado = null;
+        for (Hotel actual : this.agencia.getMisHoteles()) {
+            if (actual.getId() == idHotel) {
+                hotelEncontrado = actual;
+            }
+        }
+
+        System.out.print("ID del Trayecto: ");
+        int idTray = teclado.nextInt();
+        teclado.nextLine();
+
+        Trayecto trayectoEncontrado = null;
+        for (Viaje v : this.agencia.getMisViajes()) {
+            for (Itinerario it : v.getMisItinerarios()) {
+                for (Trayecto tr : it.getMisTrayectos()) {
+                    if (tr.getId() == idTray) {
+                        trayectoEncontrado = tr;
+                    }
+                }
+            }
+        }
+
+        if (hotelEncontrado == null) {
+            System.out.println("Error: No existe un hotel con el ID " + idHotel);
+        } else if (trayectoEncontrado == null) {
+            System.out.println("Error: No existe un trayecto con el ID " + idTray);
+        } else if (!trayectoEncontrado.getTipo().equalsIgnoreCase("Terrestre")) {
+            System.out.println("Error: El trayecto debe ser de tipo Terrestre.");
+        } else {
+            trayectoEncontrado.setHotel(hotelEncontrado);
+            System.out.println("Hotel asociado al trayecto con éxito.");
+        }
     }
 }

@@ -1,7 +1,10 @@
 package Vistas;
 
 import Modelos.Agencia;
+import Modelos.Habitacion;
+import Modelos.Hotel;
 import Modelos.Itinerario;
+import Modelos.ItinerarioHabitacion;
 import Modelos.Viaje;
 import java.util.Scanner;
 
@@ -25,6 +28,8 @@ public class VistaItinerario {
                 System.out.println("3 - Buscar Itinerario");
                 System.out.println("4 - Eliminar Itinerario");
                 System.out.println("5 - Actualizar Itinerario");
+                System.out.println("6 - Reservar Habitación en Itinerario");
+                System.out.println("7 - Gestionar Trayectos");
                 System.out.println("0 - Salir");
                 System.out.print("Opción: ");
                 opcion = teclado.nextInt();
@@ -40,6 +45,11 @@ public class VistaItinerario {
                     this.eliminarItinerario(teclado);
                 } else if (opcion == 5) {
                     this.actualizarItinerario(teclado);
+                } else if (opcion == 6) {
+                    this.reservarHabitacionItinerario(teclado);
+                } else if (opcion == 7) {
+                    VistaTrayecto vistaTrayecto = new VistaTrayecto(this.agencia);
+                    vistaTrayecto.menu();
                 } else if (opcion == 0) {
                     bandera = false;
                 } else {
@@ -58,7 +68,9 @@ public class VistaItinerario {
             for (Itinerario actual2 : actual.getMisItinerarios()) {
                 System.out.println("Viaje ID: " + actual.getId() +
                         " | ID Itinerario: " + actual2.getId() +
-                        " | Orden: " + actual2.getOrden());
+                        " | Orden: " + actual2.getOrden() +
+                        " | Trayectos: " + actual2.getMisTrayectos().size() +
+                        " | Habitaciones reservadas: " + actual2.getMisItinerarioHabitacion().size());
                 hay = true;
             }
         }
@@ -119,7 +131,9 @@ public class VistaItinerario {
                 if (actual2.getId() == id) {
                     System.out.println("Encontrado -> Viaje ID: " + actual.getId() +
                             " | ID Itinerario: " + actual2.getId() +
-                            " | Orden: " + actual2.getOrden());
+                            " | Orden: " + actual2.getOrden() +
+                            " | Trayectos: " + actual2.getMisTrayectos().size() +
+                            " | Habitaciones reservadas: " + actual2.getMisItinerarioHabitacion().size());
                     encontrado = true;
                 }
             }
@@ -172,6 +186,53 @@ public class VistaItinerario {
         }
         if (!actualizado) {
             System.out.println("No se encontró un itinerario con ese ID.");
+        }
+    }
+
+    public void reservarHabitacionItinerario(Scanner teclado) {
+        System.out.print("ID del Itinerario: ");
+        int idItinerario = teclado.nextInt();
+        teclado.nextLine();
+
+        Itinerario itEncontrado = null;
+        for (Viaje actual : this.agencia.getMisViajes()) {
+            for (Itinerario actual2 : actual.getMisItinerarios()) {
+                if (actual2.getId() == idItinerario) {
+                    itEncontrado = actual2;
+                }
+            }
+        }
+
+        System.out.print("ID de la Habitación: ");
+        int idHab = teclado.nextInt();
+        teclado.nextLine();
+
+        Habitacion habEncontrada = null;
+        for (Hotel actual : this.agencia.getMisHoteles()) {
+            for (Habitacion actual2 : actual.getMisHabitaciones()) {
+                if (actual2.getId() == idHab) {
+                    habEncontrada = actual2;
+                }
+            }
+        }
+
+        if (itEncontrado == null) {
+            System.out.println("Error: No existe un itinerario con el ID " + idItinerario);
+        } else if (habEncontrada == null) {
+            System.out.println("Error: No existe una habitación con el ID " + idHab);
+        } else {
+            System.out.print("ID de la reserva (ItinerarioHabitacion): ");
+            int idAsoc = teclado.nextInt();
+            teclado.nextLine();
+            System.out.print("Nombre de la reserva: ");
+            String nombre = teclado.nextLine();
+
+            ItinerarioHabitacion ih = new ItinerarioHabitacion(idAsoc, nombre);
+            ih.setHabitacion(habEncontrada);
+            ih.setItinerario(itEncontrado);
+            itEncontrado.getMisItinerarioHabitacion().add(ih);
+            habEncontrada.getMisItinerarioHabitacion().add(ih);
+            System.out.println("Habitación reservada en el itinerario con éxito.");
         }
     }
 }

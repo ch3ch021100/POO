@@ -1,11 +1,14 @@
 package Vistas;
 
-import Modelos.*;
-
+import Modelos.Agencia;
+import Modelos.Cliente;
+import Modelos.Usuario;
+import Modelos.Viaje;
+import Modelos.ViajeCliente;
 import java.util.Scanner;
 
 public class VistaCliente {
-    Agencia agencia;
+    private Agencia agencia;
 
     public VistaCliente(Agencia agencia) {
         this.agencia = agencia;
@@ -15,18 +18,21 @@ public class VistaCliente {
         boolean bandera = true;
         Scanner teclado = new Scanner(System.in);
         int opcion = 0;
+
         while (bandera) {
             try {
-                System.out.println("CLIENTES");
+                System.out.println("\nCLIENTES");
                 System.out.println("1 - Listar Clientes");
-                System.out.println("2 - Agregar Clientes");
-                System.out.println("3 - Buscar Clientes");
-                System.out.println("4 - Eliminar Clientes");
-                System.out.println("5 - Actualizar Clientes");
-                System.out.println("6 - Asignar Cliente a un Viaje");
+                System.out.println("2 - Agregar Cliente");
+                System.out.println("3 - Buscar Cliente");
+                System.out.println("4 - Eliminar Cliente");
+                System.out.println("5 - Actualizar Cliente");
+                System.out.println("6 - Asociar Cliente a Viaje");
                 System.out.println("0 - Salir");
                 System.out.print("Opción: ");
                 opcion = teclado.nextInt();
+                teclado.nextLine();
+
                 if (opcion == 1) {
                     this.ListarClientes();
                 } else if (opcion == 2) {
@@ -39,16 +45,14 @@ public class VistaCliente {
                     this.ActualizarClientes(teclado);
                 } else if (opcion == 6) {
                     this.asociarClienteViaje(teclado);
-                }
-                else if (opcion == 0) {
+                } else if (opcion == 0) {
                     bandera = false;
                 } else {
                     System.out.println("Opción no válida.");
                 }
-
             } catch (Exception e) {
                 System.out.println("Has ingresado una opción incorrecta");
-                teclado.nextLine(); // Limpiar el error del buffer
+                teclado.nextLine();
             }
         }
     }
@@ -57,12 +61,14 @@ public class VistaCliente {
         boolean hayClientes = false;
         for (Usuario actual : this.agencia.getMisUsuarios()) {
             if (actual instanceof Cliente) {
-                System.out.println("ID: " + actual.getId() +
-                        " | Nombre: " + actual.getNombre() +
-                        " | Edad: " + actual.getEdad() +
-                        " | Teléfono: " + actual.getTelefono() +
-                        " | Correo: " + actual.getCorreo() +
-                        " | Dirección: " + ((Cliente) actual).getDireccion());
+                Cliente c = (Cliente) actual;
+                System.out.println("ID: " + c.getId() +
+                        " | Nombre: " + c.getNombre() +
+                        " | Edad: " + c.getEdad() +
+                        " | Teléfono: " + c.getTelefono() +
+                        " | Correo: " + c.getCorreo() +
+                        " | Dirección: " + c.getDireccion() +
+                        " | Viajes asociados: " + c.getMisViajeCliente().size());
                 hayClientes = true;
             }
         }
@@ -76,29 +82,33 @@ public class VistaCliente {
         int id = teclado.nextInt();
         teclado.nextLine();
 
+        boolean existe = false;
         for (Usuario actual : this.agencia.getMisUsuarios()) {
             if (actual.getId() == id) {
-                System.out.println("Error: Ya existe un usuario con ese ID.");
-                return;
+                existe = true;
             }
         }
 
-        System.out.print("Ingrese el nombre: ");
-        String nombre = teclado.nextLine();
-        System.out.print("Ingrese la edad: ");
-        int edad = teclado.nextInt();
-        teclado.nextLine();
-        System.out.print("Ingrese el teléfono: ");
-        long telefono = teclado.nextLong();
-        teclado.nextLine();
-        System.out.print("Ingrese el correo: ");
-        String correo = teclado.nextLine();
-        System.out.print("Ingrese la dirección: ");
-        String direccion = teclado.nextLine();
+        if (existe) {
+            System.out.println("Error: Ya existe un usuario con ese ID.");
+        } else {
+            System.out.print("Ingrese el nombre: ");
+            String nombre = teclado.nextLine();
+            System.out.print("Ingrese la edad: ");
+            int edad = teclado.nextInt();
+            teclado.nextLine();
+            System.out.print("Ingrese el teléfono: ");
+            long telefono = teclado.nextLong();
+            teclado.nextLine();
+            System.out.print("Ingrese el correo: ");
+            String correo = teclado.nextLine();
+            System.out.print("Ingrese la dirección: ");
+            String direccion = teclado.nextLine();
 
-        Cliente nuevoCliente = new Cliente(id, nombre, edad, telefono, correo, direccion);
-        this.agencia.getMisUsuarios().add(nuevoCliente);
-        System.out.println("Cliente agregado con éxito.");
+            Cliente nuevoCliente = new Cliente(id, nombre, edad, telefono, correo, direccion);
+            this.agencia.getMisUsuarios().add(nuevoCliente);
+            System.out.println("Cliente agregado con éxito.");
+        }
     }
 
     public void BuscarClientes(Scanner teclado) {
@@ -106,18 +116,23 @@ public class VistaCliente {
         int id = teclado.nextInt();
         teclado.nextLine();
 
+        boolean encontrado = false;
         for (Usuario actual : this.agencia.getMisUsuarios()) {
             if (actual instanceof Cliente && actual.getId() == id) {
-                System.out.println("Encontrado -> ID: " + actual.getId() +
-                        " | Nombre: " + actual.getNombre() +
-                        " | Edad: " + actual.getEdad() +
-                        " | Teléfono: " + actual.getTelefono() +
-                        " | Correo: " + actual.getCorreo() +
-                        " | Dirección: " + ((Cliente) actual).getDireccion());
-                return;
+                Cliente c = (Cliente) actual;
+                System.out.println("Encontrado -> ID: " + c.getId() +
+                        " | Nombre: " + c.getNombre() +
+                        " | Edad: " + c.getEdad() +
+                        " | Teléfono: " + c.getTelefono() +
+                        " | Correo: " + c.getCorreo() +
+                        " | Dirección: " + c.getDireccion() +
+                        " | Viajes asociados: " + c.getMisViajeCliente().size());
+                encontrado = true;
             }
         }
-        System.out.println("No se encontró un cliente con ese ID.");
+        if (!encontrado) {
+            System.out.println("No se encontró un cliente con ese ID.");
+        }
     }
 
     public void EliminarClientes(Scanner teclado) {
@@ -129,7 +144,6 @@ public class VistaCliente {
         for (Usuario actual : this.agencia.getMisUsuarios()) {
             if (actual instanceof Cliente && actual.getId() == id) {
                 aEliminar = actual;
-                break;
             }
         }
 
@@ -146,27 +160,32 @@ public class VistaCliente {
         int id = teclado.nextInt();
         teclado.nextLine();
 
+        boolean actualizado = false;
         for (Usuario actual : this.agencia.getMisUsuarios()) {
             if (actual instanceof Cliente && actual.getId() == id) {
+                Cliente c = (Cliente) actual;
                 System.out.print("Ingrese el nuevo nombre: ");
-                actual.setNombre(teclado.nextLine());
+                c.setNombre(teclado.nextLine());
                 System.out.print("Ingrese la nueva edad: ");
-                actual.setEdad(teclado.nextInt());
+                c.setEdad(teclado.nextInt());
                 teclado.nextLine();
                 System.out.print("Ingrese el nuevo teléfono: ");
-                actual.setTelefono(teclado.nextLong());
+                c.setTelefono(teclado.nextLong());
                 teclado.nextLine();
                 System.out.print("Ingrese el nuevo correo: ");
-                actual.setCorreo(teclado.nextLine());
+                c.setCorreo(teclado.nextLine());
                 System.out.print("Ingrese la nueva dirección: ");
-                ((Cliente) actual).setDireccion(teclado.nextLine());
+                c.setDireccion(teclado.nextLine());
 
                 System.out.println("Cliente actualizado correctamente.");
-                return;
+                actualizado = true;
             }
         }
-        System.out.println("No se encontró un cliente con ese ID.");
+        if (!actualizado) {
+            System.out.println("No se encontró un cliente con ese ID.");
+        }
     }
+
     public void asociarClienteViaje(Scanner teclado) {
         System.out.print("ID del Cliente: ");
         int idCliente = teclado.nextInt();
@@ -210,7 +229,3 @@ public class VistaCliente {
         }
     }
 }
-
-
-
-

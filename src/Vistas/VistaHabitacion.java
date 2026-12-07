@@ -66,7 +66,8 @@ public class VistaHabitacion {
                         " | ID: " + actual2.getId() +
                         " | Nombre: " + actual2.getNombre() +
                         " | Tipo: " + actual2.getTipo() +
-                        " | Costo/Noche: $" + actual2.getCostoNoche());
+                        " | Costo/Noche: $" + actual2.getCostoNoche() +
+                        " | Reservas: " + actual2.getMisItinerarioHabitacion().size());
                 hay = true;
             }
         }
@@ -133,7 +134,8 @@ public class VistaHabitacion {
                             " | ID: " + actual2.getId() +
                             " | Nombre: " + actual2.getNombre() +
                             " | Tipo: " + actual2.getTipo() +
-                            " | Costo/Noche: $" + actual2.getCostoNoche());
+                            " | Costo/Noche: $" + actual2.getCostoNoche() +
+                            " | Reservas: " + actual2.getMisItinerarioHabitacion().size());
                     encontrado = true;
                 }
             }
@@ -235,6 +237,7 @@ public class VistaHabitacion {
             ih.setHabitacion(habEncontrada);
             ih.setItinerario(itEncontrado);
             itEncontrado.getMisItinerarioHabitacion().add(ih);
+            habEncontrada.getMisItinerarioHabitacion().add(ih);
             System.out.println("Habitación reservada en el itinerario con éxito.");
         }
     }

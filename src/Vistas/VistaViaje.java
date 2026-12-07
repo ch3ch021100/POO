@@ -1,26 +1,27 @@
 package Vistas;
 
 import Modelos.*;
-
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 
 public class VistaViaje {
-    DateTimeFormatter formato;
-    Agencia agencia;
+    private DateTimeFormatter formato;
+    private Agencia agencia;
 
     public VistaViaje(Agencia agencia) {
         this.agencia = agencia;
+        this.formato = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
     }
 
     public void menu() {
         boolean bandera = true;
         Scanner teclado = new Scanner(System.in);
         int opcion = 0;
+
         while (bandera) {
             try {
-                System.out.println("VIAJES");
+                System.out.println("\nVIAJES");
                 System.out.println("1 - Listar Viajes");
                 System.out.println("2 - Agregar Viaje");
                 System.out.println("3 - Buscar Viaje");
@@ -29,8 +30,9 @@ public class VistaViaje {
                 System.out.println("6 - Trayectos");
                 System.out.println("7 - Asociar Cliente a Viaje");
                 System.out.println("8 - Asociar Plan a Viaje");
-                System.out.println("9 - Asociar Vehiculo a Itinerario");
-                System.out.println("10 - Itinerario");
+                System.out.println("9 - Asociar Vehículo a Itinerario");
+                System.out.println("10 - Itinerarios");
+                System.out.println("11 - Asignar Origen / Destino a Viaje");
                 System.out.println("0 - Salir");
                 System.out.print("Opción: ");
                 opcion = teclado.nextInt();
@@ -46,22 +48,21 @@ public class VistaViaje {
                     this.EliminarViaje(teclado);
                 } else if (opcion == 5) {
                     this.ActualizarViaje(teclado);
-
                 } else if (opcion == 6) {
-                    VistaTrayecto VistaTrayecto = new VistaTrayecto(agencia);
-                    VistaTrayecto.menu();
-
+                    VistaTrayecto vistaTrayecto = new VistaTrayecto(this.agencia);
+                    vistaTrayecto.menu();
                 } else if (opcion == 7) {
                     this.asociarClienteViaje(teclado);
                 } else if (opcion == 8) {
-                  this.asociarPlanViaje(teclado);
+                    this.asociarPlanViaje(teclado);
                 } else if (opcion == 9) {
                     this.asignarVehiculoAItinerario(teclado);
                 } else if (opcion == 10) {
-                    VistaItinerario VistaItinerario = new VistaItinerario(agencia);
-                    VistaItinerario.menu();
-                }
-                else if (opcion == 0) {
+                    VistaItinerario vistaItinerario = new VistaItinerario(this.agencia);
+                    vistaItinerario.menu();
+                } else if (opcion == 11) {
+                    this.asignarOrigenDestino(teclado);
+                } else if (opcion == 0) {
                     bandera = false;
                 } else {
                     System.out.println("Opción no válida.");
@@ -76,12 +77,19 @@ public class VistaViaje {
     public void ListarViajes() {
         boolean hay = false;
         for (Viaje actual : this.agencia.getMisViajes()) {
-            System.out.println("ID: " + actual.getId() + " | Nombre: " + actual.getNombre() +
-                    " | Tipo: " + actual.getTipo() + " | Inicio: " + actual.getFechaInicio().format(formato) +
-                    " | Fin: " + actual.getFechaFin().format(formato));
+            System.out.println("ID: " + actual.getId() +
+                    " | Nombre: " + actual.getNombre() +
+                    " | Tipo: " + actual.getTipo() +
+                    " | Inicio: " + actual.getFechaInicio().format(this.formato) +
+                    " | Fin: " + actual.getFechaFin().format(this.formato) +
+                    " | Clientes: " + actual.getMisViajeCliente().size() +
+                    " | Planes: " + actual.getMisPlanViaje().size() +
+                    " | Itinerarios: " + actual.getMisItinerarios().size());
             hay = true;
         }
-        if (!hay) System.out.println("No hay viajes registrados.");
+        if (!hay) {
+            System.out.println("No hay viajes registrados.");
+        }
     }
 
     public void AgregarViaje(Scanner teclado) {
@@ -89,24 +97,28 @@ public class VistaViaje {
         int id = teclado.nextInt();
         teclado.nextLine();
 
+        boolean existe = false;
         for (Viaje actual : this.agencia.getMisViajes()) {
             if (actual.getId() == id) {
-                System.out.println("Error: Ya existe un viaje con ese ID.");
-                return;
+                existe = true;
             }
         }
 
-        System.out.print("Nombre: ");
-        String nombre = teclado.nextLine();
-        System.out.print("Tipo (ej. Familiar, Individual): ");
-        String tipo = teclado.nextLine();
-        System.out.print("Fecha inicio (yyyy-MM-dd HH:mm): ");
-        LocalDateTime fechaInicio = LocalDateTime.parse(teclado.nextLine(), formato);
-        System.out.print("Fecha fin (yyyy-MM-dd HH:mm): ");
-        LocalDateTime fechaFin = LocalDateTime.parse(teclado.nextLine(), formato);
+        if (existe) {
+            System.out.println("Error: Ya existe un viaje con ese ID.");
+        } else {
+            System.out.print("Nombre: ");
+            String nombre = teclado.nextLine();
+            System.out.print("Tipo (ej. Familiar, Individual): ");
+            String tipo = teclado.nextLine();
+            System.out.print("Fecha inicio (yyyy-MM-dd HH:mm): ");
+            LocalDateTime fechaInicio = LocalDateTime.parse(teclado.nextLine(), this.formato);
+            System.out.print("Fecha fin (yyyy-MM-dd HH:mm): ");
+            LocalDateTime fechaFin = LocalDateTime.parse(teclado.nextLine(), this.formato);
 
-        this.agencia.getMisViajes().add(new Viaje(id, nombre, tipo, fechaInicio, fechaFin));
-        System.out.println("Viaje agregado con éxito.");
+            this.agencia.getMisViajes().add(new Viaje(id, nombre, tipo, fechaInicio, fechaFin));
+            System.out.println("Viaje agregado con éxito.");
+        }
     }
 
     public void BuscarViaje(Scanner teclado) {
@@ -114,15 +126,20 @@ public class VistaViaje {
         int id = teclado.nextInt();
         teclado.nextLine();
 
+        boolean encontrado = false;
         for (Viaje actual : this.agencia.getMisViajes()) {
             if (actual.getId() == id) {
-                System.out.println("Encontrado -> ID: " + actual.getId() + " | Nombre: " + actual.getNombre() +
-                        " | Tipo: " + actual.getTipo() + " | Inicio: " + actual.getFechaInicio().format(formato) +
-                        " | Fin: " + actual.getFechaFin().format(formato));
-                return;
+                System.out.println("Encontrado -> ID: " + actual.getId() +
+                        " | Nombre: " + actual.getNombre() +
+                        " | Tipo: " + actual.getTipo() +
+                        " | Inicio: " + actual.getFechaInicio().format(this.formato) +
+                        " | Fin: " + actual.getFechaFin().format(this.formato));
+                encontrado = true;
             }
         }
-        System.out.println("No se encontró un viaje con ese ID.");
+        if (!encontrado) {
+            System.out.println("No se encontró un viaje con ese ID.");
+        }
     }
 
     public void EliminarViaje(Scanner teclado) {
@@ -134,7 +151,6 @@ public class VistaViaje {
         for (Viaje actual : this.agencia.getMisViajes()) {
             if (actual.getId() == id) {
                 aEliminar = actual;
-                break;
             }
         }
         if (aEliminar != null) {
@@ -150,6 +166,7 @@ public class VistaViaje {
         int id = teclado.nextInt();
         teclado.nextLine();
 
+        boolean actualizado = false;
         for (Viaje actual : this.agencia.getMisViajes()) {
             if (actual.getId() == id) {
                 System.out.print("Nuevo nombre: ");
@@ -157,20 +174,23 @@ public class VistaViaje {
                 System.out.print("Nuevo tipo: ");
                 actual.setTipo(teclado.nextLine());
                 System.out.print("Nueva fecha inicio (yyyy-MM-dd HH:mm): ");
-                actual.setFechaInicio(LocalDateTime.parse(teclado.nextLine(), formato));
+                actual.setFechaInicio(LocalDateTime.parse(teclado.nextLine(), this.formato));
                 System.out.print("Nueva fecha fin (yyyy-MM-dd HH:mm): ");
-                actual.setFechaFin(LocalDateTime.parse(teclado.nextLine(), formato));
+                actual.setFechaFin(LocalDateTime.parse(teclado.nextLine(), this.formato));
                 System.out.println("Viaje actualizado correctamente.");
-                return;
+                actualizado = true;
             }
         }
-        System.out.println("No se encontró un viaje con ese ID.");
-
+        if (!actualizado) {
+            System.out.println("No se encontró un viaje con ese ID.");
+        }
     }
+
     private void asociarClienteViaje(Scanner teclado) {
         System.out.print("ID del Cliente: ");
         int idCliente = teclado.nextInt();
         teclado.nextLine();
+
         Cliente clienteEncontrado = null;
         for (Usuario actual : this.agencia.getMisUsuarios()) {
             if (actual instanceof Cliente && actual.getId() == idCliente) {
@@ -181,6 +201,7 @@ public class VistaViaje {
         System.out.print("ID del Viaje: ");
         int idViaje = teclado.nextInt();
         teclado.nextLine();
+
         Viaje viajeEncontrado = null;
         for (Viaje actual : this.agencia.getMisViajes()) {
             if (actual.getId() == idViaje) {
@@ -206,10 +227,13 @@ public class VistaViaje {
             viajeEncontrado.getMisViajeCliente().add(vc);
             System.out.println("Cliente asociado al viaje con éxito.");
         }
-    }private void asociarPlanViaje(Scanner teclado) {
+    }
+
+    private void asociarPlanViaje(Scanner teclado) {
         System.out.print("ID del Plan: ");
         int idPlan = teclado.nextInt();
         teclado.nextLine();
+
         Plan planEncontrado = null;
         for (Plan actual : this.agencia.getMisPlanes()) {
             if (actual.getId() == idPlan) {
@@ -220,6 +244,7 @@ public class VistaViaje {
         System.out.print("ID del Viaje: ");
         int idViaje = teclado.nextInt();
         teclado.nextLine();
+
         Viaje viajeEncontrado = null;
         for (Viaje actual : this.agencia.getMisViajes()) {
             if (actual.getId() == idViaje) {
@@ -246,10 +271,12 @@ public class VistaViaje {
             System.out.println("Plan asociado al viaje con éxito.");
         }
     }
+
     private void asignarVehiculoAItinerario(Scanner teclado) {
         System.out.print("ID del Itinerario: ");
         int idItinerario = teclado.nextInt();
         teclado.nextLine();
+
         Itinerario itEncontrado = null;
         for (Viaje actual : this.agencia.getMisViajes()) {
             for (Itinerario actual2 : actual.getMisItinerarios()) {
@@ -297,9 +324,9 @@ public class VistaViaje {
                 System.out.print("Nombre del servicio: ");
                 String nombre = teclado.nextLine();
                 System.out.print("Fecha inicio (yyyy-MM-dd HH:mm): ");
-                LocalDateTime fechaInicio = LocalDateTime.parse(teclado.nextLine(), formato);
+                LocalDateTime fechaInicio = LocalDateTime.parse(teclado.nextLine(), this.formato);
                 System.out.print("Fecha fin (yyyy-MM-dd HH:mm): ");
-                LocalDateTime fechaFin = LocalDateTime.parse(teclado.nextLine(), formato);
+                LocalDateTime fechaFin = LocalDateTime.parse(teclado.nextLine(), this.formato);
                 System.out.print("Costo del servicio: ");
                 double costo = teclado.nextDouble();
                 teclado.nextLine();
@@ -312,4 +339,49 @@ public class VistaViaje {
         }
     }
 
+    private void asignarOrigenDestino(Scanner teclado) {
+        System.out.print("ID del Viaje: ");
+        int idViaje = teclado.nextInt();
+        teclado.nextLine();
+
+        Viaje viajeEncontrado = null;
+        for (Viaje actual : this.agencia.getMisViajes()) {
+            if (actual.getId() == idViaje) {
+                viajeEncontrado = actual;
+            }
+        }
+
+        System.out.print("ID del Municipio: ");
+        int idMun = teclado.nextInt();
+        teclado.nextLine();
+
+        Municipio munEncontrado = null;
+        for (Municipio actual : this.agencia.getMisMunicipios()) {
+            if (actual.getId() == idMun) {
+                munEncontrado = actual;
+            }
+        }
+
+        if (viajeEncontrado == null) {
+            System.out.println("Error: No existe un viaje con el ID " + idViaje);
+        } else if (munEncontrado == null) {
+            System.out.println("Error: No existe un municipio con el ID " + idMun);
+        } else {
+            System.out.println("1 - Asignar como Origen");
+            System.out.println("2 - Asignar como Destino");
+            System.out.print("Opción: ");
+            int tipo = teclado.nextInt();
+            teclado.nextLine();
+
+            if (tipo == 1) {
+                viajeEncontrado.setOrigen(munEncontrado);
+                System.out.println("Origen asignado al viaje con éxito.");
+            } else if (tipo == 2) {
+                viajeEncontrado.setDestino(munEncontrado);
+                System.out.println("Destino asignado al viaje con éxito.");
+            } else {
+                System.out.println("Opción no válida.");
+            }
+        }
+    }
 }
