@@ -41,12 +41,12 @@ public class VistaHotel {
                 }else if (opcion == 6) {
                     VistaHabitacion vistaHabitacion = new VistaHabitacion(agencia);
                     vistaHabitacion.menu();
-                    }
+                }
                 else if (opcion == 7) {
                     VistaCarro vistaCarro = new VistaCarro(agencia);
                     vistaCarro.menu();
                 }
-                 else if (opcion == 0) {
+                else if (opcion == 0) {
                     bandera = false;
                 } else {
                     System.out.println("Opción no válida.");

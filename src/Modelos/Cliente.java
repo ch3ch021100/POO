@@ -13,7 +13,6 @@ public class Cliente extends Usuario implements Serializable {
         this.misViajeCliente = new LinkedList<>();
     }
 
-
     public String getDireccion() {
         return direccion;
     }

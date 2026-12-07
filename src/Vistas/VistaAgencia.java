@@ -52,7 +52,7 @@ public class VistaAgencia {
                 }
                 else if (opcion == 7){
                     VistaViaje VistaViaje = new VistaViaje(agencia);
-                VistaViaje.menu();
+                    VistaViaje.menu();
                 }
                 else if (opcion == 8){
                     VistaReportes VistaReportes = new VistaReportes(agencia);
