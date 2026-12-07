@@ -1,0 +1,193 @@
+{
+  "id": 1,
+  "nombre": "AgenciaViajes",
+  "misUsuarios": [
+    {
+      "direccion": "qfqfqfq",
+      "misViajeCliente": [],
+      "id": 1,
+      "nombre": "fqqfqfq",
+      "edad": 23,
+      "telefono": 23232,
+      "correo": "fffqfq",
+      "tipo": "Cliente"
+    },
+    {
+      "direccion": "jqndjqndjq",
+      "misViajeCliente": [],
+      "id": 2,
+      "nombre": "fqfqfqfq",
+      "edad": 222,
+      "telefono": 23482392,
+      "correo": "fqfnqnjfq",
+      "tipo": "Cliente"
+    },
+    {
+      "especialidad": "Plal",
+      "id": 3,
+      "nombre": "fqnfjqnfq",
+      "edad": 92,
+      "telefono": 293923929,
+      "correo": "knqnfjqnij",
+      "tipo": "Guia"
+    },
+    {
+      "especialidad": "gunqngiq",
+      "id": 4,
+      "nombre": "gjnwjgq",
+      "edad": 982,
+      "telefono": 12341,
+      "correo": "ugnwniqg",
+      "tipo": "Guia"
+    }
+  ],
+  "misViajes": [],
+  "misMunicipios": [
+    {
+      "id": 5,
+      "nombre": "Manizales",
+      "cantidadHabitantes": 292392,
+      "municipio": "Caldas"
+    },
+    {
+      "id": 6,
+      "nombre": "Pereira",
+      "cantidadHabitantes": 943943,
+      "municipio": "Risaralda"
+    }
+  ],
+  "misAerolineas": [
+    {
+      "id": 7,
+      "nombre": "Avianca",
+      "misAeronaves": [
+        {
+          "id": 9,
+          "marca": "fjqnqf",
+          "modelo": "njugqwgoq",
+          "color": "fioiqfq",
+          "pasajeros": 20,
+          "peso": 900.0
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "nombre": "Sideral",
+      "misAeronaves": [
+        {
+          "id": 10,
+          "marca": "jnqwifq",
+          "modelo": "nuifqfiq",
+          "color": "fnqfiq",
+          "pasajeros": 20,
+          "peso": 2000.0
+        }
+      ]
+    }
+  ],
+  "misHoteles": [
+    {
+      "id": 11,
+      "nombre": "Dorado",
+      "estrellas": 9,
+      "ubicacion": "jfiqnjiqf",
+      "misCarros": [
+        {
+          "id": 16,
+          "marca": "Nissan",
+          "modelo": "350z",
+          "color": "Gris",
+          "pasajeros": 2,
+          "peso": 900.0
+        },
+        {
+          "id": 17,
+          "marca": "Nissan",
+          "modelo": "370z",
+          "color": "Rojo",
+          "pasajeros": 2,
+          "peso": 1100.0
+        },
+        {
+          "id": 18,
+          "marca": "Nissan",
+          "modelo": "Skyline GTR-R32",
+          "color": "Gris",
+          "pasajeros": 4,
+          "peso": 1230.0
+        }
+      ],
+      "misHabitaciones": [
+        {
+          "id": 13,
+          "nombre": "fjqnqf",
+          "tipo": "jfqnjfq",
+          "costoNoche": 200.0
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "nombre": "Decameron",
+      "estrellas": 90,
+      "ubicacion": "jgnqjqf",
+      "misCarros": [
+        {
+          "id": 19,
+          "marca": "Honda",
+          "modelo": "EK9",
+          "color": "Negro",
+          "pasajeros": 4,
+          "peso": 700.0
+        }
+      ],
+      "misHabitaciones": [
+        {
+          "id": 14,
+          "nombre": "fnjqnjfq",
+          "tipo": "gnqfq",
+          "costoNoche": 290.0
+        },
+        {
+          "id": 15,
+          "nombre": "nrqnrjq",
+          "tipo": "njqrnjqnj",
+          "costoNoche": 370.0
+        }
+      ]
+    }
+  ],
+  "misPlanes": [
+    {
+      "nombre": "Plan2",
+      "id": 19,
+      "personalizado": true
+    },
+    {
+      "nombre": "Plan2",
+      "id": 20,
+      "personalizado": false
+    }
+  ],
+  "misActividadesTuristicas": [
+    {
+      "id": 2,
+      "nombre": "Hacerse el mk",
+      "precio": 230.0,
+      "misGuias": [],
+      "misGuiaActividad": [],
+      "misActividadPlan": []
+    },
+    {
+      "id": 4,
+      "nombre": "Hacerse el wn",
+      "precio": 2384.0,
+      "misGuias": [],
+      "misGuiaActividad": [],
+      "misActividadPlan": []
+    }
+  ],
+  "misTrayectos": [],
+  "misAeronaves": []
+}
